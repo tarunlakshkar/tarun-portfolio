@@ -1,0 +1,158 @@
+/* ==========================================================================
+   OBSIDIAN ATELIER — ADMIN PANEL STYLES
+   Minimalist, architectural, dark-mode design system
+   ========================================================================== */
+
+/* Root admin theme variables */
+:root {
+  --admin-bg-base: #08080a;
+  --admin-bg-surface: #101013;
+  --admin-bg-card: rgba(20, 19, 23, 0.75);
+  --admin-bg-card-hover: rgba(28, 27, 32, 0.85);
+  --admin-border-subtle: rgba(255, 255, 255, 0.07);
+  --admin-border-highlight: rgba(255, 255, 255, 0.16);
+  --admin-text-main: #f3f0eb;
+  --admin-text-muted: #9c978f;
+  --admin-text-dim: #6b6761;
+  --admin-accent-gold: #e5b974;
+  --admin-accent-cyan: #67e8f9;
+  --admin-danger: #f87171;
+  --admin-danger-bg: rgba(248, 113, 113, 0.12);
+  --admin-success: #4ade80;
+  --admin-success-bg: rgba(74, 222, 128, 0.12);
+}
+
+/* Custom minimal scrollbar for message list and modals */
+.admin-custom-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+  display: block;
+}
+
+.admin-custom-scroll::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.admin-custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+}
+
+.admin-custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Glassmorphism card utility */
+.admin-glass-card {
+  background: rgba(16, 16, 19, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+.admin-glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Top glow bar for selected cards */
+.admin-card-glow-amber {
+  position: relative;
+}
+.admin-card-glow-amber::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #e5b974, transparent);
+  opacity: 0.8;
+}
+
+.admin-card-glow-cyan {
+  position: relative;
+}
+.admin-card-glow-cyan::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #67e8f9, transparent);
+  opacity: 0.8;
+}
+
+/* Ambient glow orb for admin backdrop */
+.admin-ambient-glow {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 9999px;
+  filter: blur(120px);
+  opacity: 0.12;
+  z-index: 0;
+}
+
+/* Pulsing online indicator */
+@keyframes adminPulseDot {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+}
+
+.admin-online-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #4ade80;
+  animation: adminPulseDot 2s infinite;
+}
+
+@keyframes adminUnreadDot {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.6); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+
+.admin-unread-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #f59e0b;
+  animation: adminUnreadDot 2s infinite;
+}
+
+/* Modal fade & scale in animation */
+@keyframes adminModalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.admin-modal-animate {
+  animation: adminModalIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Fade in for pages */
+@keyframes adminFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.admin-page-transition {
+  animation: adminFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
